@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <title>Қызмет қосу — AutoService Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand"><span class="brand-icon">⚡</span><span class="brand-text">AUTO<strong>SERVICE</strong></span></div>
+  <ul class="nav-links"><li><a href="/services">← Қызметтер</a></li></ul>
+</nav>
+
+<section class="auth-section" style="padding-top:120px">
+  <div class="auth-card" style="max-width:600px">
+    <div class="auth-header">
+      <span style="font-size:3rem">➕</span>
+      <h2>Жаңа Қызмет Қосу</h2>
+    </div>
+    <form action="/services/add" method="POST" class="auth-form">
+      <div class="form-group"><label>Атауы</label><input type="text" name="title" required placeholder="Компьютерлік диагностика"></div>
+      <div class="form-group"><label>Сипаттама</label><textarea name="description" required rows="3"></textarea></div>
+      <div class="form-group">
+        <label>Санат</label>
+        <select name="category" required>
+          <% categories.forEach(c => { %><option value="<%= c %>"><%= c %></option><% }) %>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Мин баға (₸)</label><input type="number" name="priceMin" required placeholder="5000"></div>
+        <div class="form-group"><label>Макс баға (₸)</label><input type="number" name="priceMax" required placeholder="15000"></div>
+      </div>
+      <div class="form-group"><label>Уақыты</label><input type="text" name="duration" placeholder="1-2 сағат"></div>
+      <button type="submit" class="btn-primary btn-large">Қосу ✓</button>
+    </form>
+  </div>
+</section>
+</body>
+</html>

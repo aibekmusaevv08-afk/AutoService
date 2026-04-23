@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — AutoService Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">⚡</span>
+    <span class="brand-text">AUTO<strong>SERVICE</strong></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="/">Басты бет</a></li>
+    <li><a href="/services">Қызметтер</a></li>
+    <li><a href="/services/add" class="btn-nav">+ Қосу</a></li>
+    <% if (user) { %>
+    <li>
+      <form action="/auth/logout" method="POST" style="display:inline">
+        <button type="submit" class="btn-nav" style="background:rgba(255,50,50,0.2);border-color:rgba(255,50,50,0.5)">Шығу</button>
+      </form>
+    </li>
+    <% } %>
+  </ul>
+</nav>
+
+<section class="section" style="padding-top:120px">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">БАСҚАРУ ПАНЕЛІ</span>
+      <h2 class="section-title">Dashboard</h2>
+      <% if (user) { %><p class="section-subtitle">Қош келдіңіз, <strong><%= user.name %></strong>!</p><% } %>
+    </div>
+
+    <div class="dashboard-stats">
+      <div class="dash-stat"><span class="dash-num"><%= services ? services.length : 0 %></span><span class="dash-label">Қызмет</span></div>
+      <div class="dash-stat"><span class="dash-num">0</span><span class="dash-label">Жазылу</span></div>
+      <div class="dash-stat"><span class="dash-num">0</span><span class="dash-label">Клиент</span></div>
+    </div>
+
+    <div class="services-grid">
+      <% if (services && services.length > 0) { %>
+        <% services.forEach(s => { %>
+        <div class="service-card">
+          <div class="service-badge"><%= s.category %></div>
+          <h3 class="service-title"><%= s.title %></h3>
+          <p class="service-desc"><%= s.description %></p>
+          <div class="service-footer">
+            <span class="service-price"><%= s.price.min.toLocaleString() %>–<%= s.price.max.toLocaleString() %> ₸</span>
+            <form action="/services/<%= s._id %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn-delete">Жою</button>
+            </form>
+          </div>
+        </div>
+        <% }) %>
+      <% } else { %>
+        <div style="text-align:center;padding:3rem;color:var(--text-muted)">
+          <p style="font-size:3rem">📋</p>
+          <p>Қызметтер жоқ. <a href="/services/add" style="color:var(--accent)">Жаңа қосу →</a></p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2024 AutoService Pro. Муратжан Айбек Мусажанулы жасаған.</p>
+  </div>
+</footer>
+</body>
+</html>

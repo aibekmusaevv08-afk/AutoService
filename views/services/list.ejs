@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Қызметтер — AutoService Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand"><span class="brand-icon">⚡</span><span class="brand-text">AUTO<strong>SERVICE</strong></span></div>
+  <ul class="nav-links">
+    <li><a href="/">Басты бет</a></li>
+    <li><a href="/services">Қызметтер</a></li>
+    <% if (user) { %><li><a href="/dashboard" class="btn-nav">Кабинет</a></li><% } else { %><li><a href="/auth/login" class="btn-nav">Кіру</a></li><% } %>
+  </ul>
+</nav>
+
+<section class="section" style="padding-top:120px">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">ҚЫЗМЕТТЕР ТІЗІМІ</span>
+      <h2 class="section-title">Барлық Қызметтер</h2>
+    </div>
+
+    <!-- Қызмет фильтрі жасалды -->
+    <div class="filter-bar">
+      <a href="/services" class="filter-btn <%= currentCategory === 'all' ? 'active' : '' %>">Барлығы</a>
+      <% categories.forEach(cat => { %>
+      <a href="/services?category=<%= cat %>" class="filter-btn <%= currentCategory === cat ? 'active' : '' %>"><%= cat %></a>
+      <% }) %>
+    </div>
+
+    <div class="services-grid">
+      <% if (services && services.length > 0) { %>
+        <% services.forEach((s, i) => { %>
+        <div class="service-card" style="animation-delay:<%= i*0.05 %>s">
+          <div class="service-icon-wrap"><span class="service-icon">
+            <%= s.category === 'Диагностика' ? '🔍' : s.category === 'Двигатель' ? '⚙️' : s.category === 'Тежегіш' ? '🛑' : s.category === 'Электрика' ? '⚡' : '🔧' %>
+          </span></div>
+          <div class="service-badge"><%= s.category %></div>
+          <h3 class="service-title"><%= s.title %></h3>
+          <p class="service-desc"><%= s.description %></p>
+          <div class="service-footer">
+            <span class="service-price"><%= s.price.min.toLocaleString() %>–<%= s.price.max.toLocaleString() %> ₸</span>
+            <span class="service-time">⏱ <%= s.duration %></span>
+          </div>
+        </div>
+        <% }) %>
+      <% } else { %>
+        <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--text-muted)">
+          <p style="font-size:3rem">🔍</p>
+          <p>Бұл санатта қызметтер жоқ</p>
+          <a href="/services" style="color:var(--accent)">← Барлық қызметтер</a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>© 2024 AutoService Pro. Муратжан Айбек Мусажанулы жасаған.</p></div>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

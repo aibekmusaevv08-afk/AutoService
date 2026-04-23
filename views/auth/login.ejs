@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кіру — AutoService Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand"><span class="brand-icon">⚡</span><span class="brand-text">AUTO<strong>SERVICE</strong></span></div>
+  <ul class="nav-links"><li><a href="/">← Басты бет</a></li></ul>
+</nav>
+
+<section class="auth-section">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span style="font-size:3rem">🔐</span>
+      <h2>Кіру</h2>
+      <p>Жүйеге кіріңіз</p>
+    </div>
+
+    <% if (errors && errors.length > 0) { %>
+    <div class="form-errors">
+      <% errors.forEach(e => { %><p>⚠️ <%= e.msg %></p><% }) %>
+    </div>
+    <% } %>
+
+    <form action="/auth/login" method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="email@example.com" required>
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary btn-large">Кіру →</button>
+    </form>
+    <p class="auth-footer">Тіркелмегенсіз бе? <a href="/auth/register">Тіркелу</a></p>
+  </div>
+</section>
+</body>
+</html>
